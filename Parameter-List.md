@@ -121,12 +121,11 @@ Setting this parameter to `TRUE` will instruct getphylo to ignore records that a
                          DONE = Done
                          (default: START)`
 
+getphylo employs a checkpoint feature that can allow the analysis to be restarted from certain steps. Checkpoints can also be used to start the analysis from later steps in the workflow. A common usage of this command might be in cases where you have a set of protein sequences or alignments for analysis without the original genbank files. An example of how this can be achieved is shown in Case Study 4.
 
 ## Performance
 ### Set CPUs
 `-c CPUS, --cpus CPUS  The number of cpus to use for paralleslisation (default: 1)`
 
 getphylo parallelizes certain sets so using more CPUs can dramatically decrease run time. Therefore, it is always recommended to use extra CPUs if possible.
-  
-  
-
+ 
