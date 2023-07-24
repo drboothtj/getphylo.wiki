@@ -5,11 +5,26 @@
 ## A. Manual Installation
 
 ### 1. Install getphylo
+#### Installation using PyPI
 The easiest way to install `getphylo` is using the command: 
 
 `pip install getphylo`
 
 This will fetch and install the latest version from: https://pypi.org/project/getphylo/
+
+#### Installation using Git and Python
+You can also install getphylo directly from the GitHub repository. Clone the repository, using: 
+
+`git clone git@github.com:drboothtj/getphylo.git`
+
+Then, navigate into the folder:
+
+`cd getphylo`
+
+Then, install getphylo using:
+
+`python setup.py develop`
+
 
 ### 2. Installation of dependences
 
