@@ -62,7 +62,7 @@ Further instructions for installing FastTree2 can be found, here: http://www.mic
 
 ## Conda Installation
 
-### 1. Create a new conda environment from the getphylo.yaml file
+### 1. Create getphylo's environment
 First get the environment (.yaml) file for getphylo with:
 
 `wget https://raw.githubusercontent.com/drboothtj/getphylo/main/environment/getphylo_environment.yaml`
