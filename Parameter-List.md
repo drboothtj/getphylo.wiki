@@ -64,35 +64,44 @@ Max length can be used to limit the maximum length of marker genes. This filter 
 
 Min length can be used to limit the minimum length of marker genes. This filter is limited to exclude short genes (e.g. pseudogenes)that may confuse the analysis. This can be lowered to include more loci.
 
-### Specify the minimum length of target loci
+### Specify the minimum number of target loci
   `-minl MINLOCI, --minloci MINLOCI
                         minimum number of loci required to continue to alignment and tree building steps (default: 1)`
 
 The minimum number of marker genes required for the workflow to continue. This can be used to prematurely end runs where limited number of marker genes are avaliable. 
+
+### Specify the maximum number of target loci
 
   `-maxl MAXLOCI, --maxloci MAXLOCI
                         maximum number of loci required to continue to alignment and tree building steps (default: 1000)`
 
 The minimum number of marker genes required for the workflow to continue. You may wish to limit the total number to improve the performance of the analysis. For example, when analysing closely related taxa it 
 is possible to find 1000s of hits; this will increase runtime significantly and may cause memory issues on some machines.
-                    
+
+### Specify the percentage of genomes a target loci must be present in
   `-p PRESENCE, --presence PRESENCE
-                        interger indicating the percentage of genomes each loci must be present in (default: 100)`
+                        integer indicating the percentage of genomes each loci must be present in (default: 100)`
 
-The percentage of genomes the marker needs to be present in. **Use with caution!** This paramater is very useful when analysing distantly related strains as there may be few markers avalible in all genomes.
-Lowering the percentage has two potential drawbacks. Firstly, it will introduce missing data into the alignment which may decrease the quality of the resulting tree. Alignments should be checked by the user to assess quality. This will also make the list of markers dependent on the seed genome. This is not necisarrily a problem, but it is advisable to check the output from multiple seeds in this instance. 
+The percentage of genomes the marker needs to be present in. **Use with caution!** This parameter is very useful when analyzing distantly related strains as there may be few markers available in all genomes.
+Lowering the percentage has two potential drawbacks. Firstly, it will introduce missing data into the alignment which may decrease the quality of the resulting tree. Alignments should be checked by the user to assess quality. This will also make the list of markers dependent on the seed genome. This is not necessarily a problem, but it is advisable to check the output from multiple seeds in this instance. 
 
-#### Tree Building
+## Tree Building
+### Build trees from all alignments
 `-b BUILD_ALL, --build-all BUILD_ALL
                         build phylogenetic trees for all loci, not just concatenated alignment (default: 0)`
 
 This instructs getphylo to run fasttree on all alignments. By default a tree is built from the combined alignment only. This parameter will increase the runtime significantly.
 
-#### Handeling Poorly Formatted Data
+## Handling Poorly Formatted Data
+### Ignore bad gene annotations
 `-ia IGNORE_BAD_ANNOTATIONS, --ignore-bad-annotations IGNORE_BAD_ANNOTATIONS
                         ignore missing annotations - NOT RECCOMMENDED (default: False)`
+Setting this parameter to `TRUE` will instruct getphylo to ignore CDSs that are missing annotations. A missing annotation error will occur if a CDS does not contain the annotation specified with the `--tag` parameter. In most cases all CDSs should contain a `locus_tag` or a `protein_id`. Missing annotations may suggest an error in the annotation pipeline. **NOT RECCOMMENDED!**
+
+### Ignore bad records
 `-ir IGNORE_BAD_RECORDS, --ignore-bad-records IGNORE_BAD_RECORDS
                         ignore poorly formated records - NOT RECCOMMENDED (default: False)`
+Setting this parameter to `TRUE` will instruct getphylo to ignore records that are missing CDS annotations. Records with missing annotations almost certainy result from a problem in the annotation pipeline. However, when pulling records from public datasets data may be poorly annotated and it may save time to simply skip poorly formatted records. **NOT RECCOMMENDED!**
 
 #### Checkpointing
   `-cp {START,FASTA_EXTRACTED,DIAMOND_BUILT,SINGLETONS_IDENTIFIED,SINGLETONS_SEARCHED,SINGLETONS_THRESHOLDED,SINGLETONS_EXTRACTED,SINGLETONS_ALIGNED,ALIGNMENTS_COMBINED,TREES_BUILT,DONE}, --checkpoint {START,FASTA_EXTRACTED,DIAMOND_BUILT,SINGLETONS_IDENTIFIED,SINGLETONS_SEARCHED,SINGLETONS_THRESHOLDED,SINGLETONS_EXTRACTED,SINGLETONS_ALIGNED,ALIGNMENTS_COMBINED,TREES_BUILT,DONE}
