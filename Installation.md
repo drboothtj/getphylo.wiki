@@ -2,7 +2,7 @@
 
 **Important:** The following intructuons are for Linux and assume you have Python and pip installed already. For installation on different systems, please see the links provided for the individual dependences.
 
-## A. Manual Installation
+## Manual Installation
 
 ### 1. Install getphylo
 #### Installation using PyPI
@@ -60,7 +60,7 @@ Further instructions for installing FastTree2 can be found, here: http://www.mic
 
 
 
-## B. Conda Installation
+## Conda Installation
 
 ### 1. Create a new conda environment from the getphylo.yml file
 First get the environment (.yaml) file for getphylo with:
