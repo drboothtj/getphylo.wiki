@@ -26,11 +26,11 @@ Then, install getphylo using:
 `python setup.py develop`
 
 
-### 2. Installation of dependences
+### 2. Install dependences
 
 **Important:** getphylo requires DIAMOND, MUSCLE and FastTree2 to be installed to work correctly. These must be installed manually. BioPython should be installed automatically. Below are instructions to install each dependency:
 
-#### 2.1 Install DIAMOND
+#### Install DIAMOND
 
 You can install DIAMOND with the following command:
 
@@ -39,7 +39,7 @@ You can install DIAMOND with the following command:
 Further instructions for installing DIAMOND can be found, here: https://github.com/bbuchfink/diamond/wiki/2.-Installation.
 
 
-#### 2.2. Install MUSCLE
+#### Install MUSCLE
 
 You can install MUSCLE with the following command:
 
@@ -50,7 +50,7 @@ Further instructions for installing MUSCLE can be found, here: http://www.drive5
 **IMPORTANT:** getphylo is not currently compatable with MUSCLE 5. We recommend using version 3.8 as this was the version used in development. Although, any version below 5.0 should work without issues.
 
 
-#### 2.3 Install FastTree2
+#### Install FastTree2
 
 You can install FastTree2 with the following command:
 
@@ -62,7 +62,7 @@ Further instructions for installing FastTree2 can be found, here: http://www.mic
 
 ## Conda Installation
 
-### 1. Create a new conda environment from the getphylo.yml file
+### 1. Create a new conda environment from the getphylo.yaml file
 First get the environment (.yaml) file for getphylo with:
 
 `wget https://raw.githubusercontent.com/drboothtj/getphylo/main/environment/getphylo_environment.yaml`
