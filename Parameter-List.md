@@ -96,14 +96,17 @@ This instructs getphylo to run fasttree on all alignments. By default a tree is 
 ### Ignore bad gene annotations
 `-ia IGNORE_BAD_ANNOTATIONS, --ignore-bad-annotations IGNORE_BAD_ANNOTATIONS
                         ignore missing annotations - NOT RECCOMMENDED (default: False)`
+
 Setting this parameter to `TRUE` will instruct getphylo to ignore CDSs that are missing annotations. A missing annotation error will occur if a CDS does not contain the annotation specified with the `--tag` parameter. In most cases all CDSs should contain a `locus_tag` or a `protein_id`. Missing annotations may suggest an error in the annotation pipeline. **NOT RECCOMMENDED!**
 
 ### Ignore bad records
 `-ir IGNORE_BAD_RECORDS, --ignore-bad-records IGNORE_BAD_RECORDS
-                        ignore poorly formated records - NOT RECCOMMENDED (default: False)`
-Setting this parameter to `TRUE` will instruct getphylo to ignore records that are missing CDS annotations. Records with missing annotations almost certainy result from a problem in the annotation pipeline. However, when pulling records from public datasets data may be poorly annotated and it may save time to simply skip poorly formatted records. **NOT RECCOMMENDED!**
+                        ignore poorly formatted records - NOT RECCOMMENDED (default: False)`
 
-#### Checkpointing
+Setting this parameter to `TRUE` will instruct getphylo to ignore records that are missing CDS annotations. Records with missing annotations almost certainly result from a problem in the annotation pipeline. However, when pulling records from public datasets data may be poorly annotated and it may save time to simply skip poorly formatted records. **NOT RECCOMMENDED!**
+
+## Checkpointing
+### Set checkpoint
   `-cp {START,FASTA_EXTRACTED,DIAMOND_BUILT,SINGLETONS_IDENTIFIED,SINGLETONS_SEARCHED,SINGLETONS_THRESHOLDED,SINGLETONS_EXTRACTED,SINGLETONS_ALIGNED,ALIGNMENTS_COMBINED,TREES_BUILT,DONE}, --checkpoint {START,FASTA_EXTRACTED,DIAMOND_BUILT,SINGLETONS_IDENTIFIED,SINGLETONS_SEARCHED,SINGLETONS_THRESHOLDED,SINGLETONS_EXTRACTED,SINGLETONS_ALIGNED,ALIGNMENTS_COMBINED,TREES_BUILT,DONE}
                         string indicating the checkpoint to start from START = default
                          FASTA_EXTRACTED = Skip extracting fasta sequences from genbank files
@@ -118,8 +121,12 @@ Setting this parameter to `TRUE` will instruct getphylo to ignore records that a
                          DONE = Done
                          (default: START)`
 
-#### Performance                       
+
+## Performance
+### Set CPUs
 `-c CPUS, --cpus CPUS  The number of cpus to use for paralleslisation (default: 1)`
+
+getphylo parallelizes certain sets so using more CPUs can dramatically decrease run time. Therefore, it is always recommended to use extra CPUs if possible.
   
   
 
