@@ -13,7 +13,7 @@ For more information on `getphylo`'s design and theoretical implications, please
 # Citation
 If you use `getphylo`, please cite:
 
-Booth, T. J., Shaw, S., & Weber, T. (2023). getphylo: rapid and automatic generation of multi-locus phylogenetic trees. BioRxiv, 2023.07.26.550493. 
+> Booth, T. J., Shaw, S., & Weber, T. (2023). getphylo: rapid and automatic generation of multi-locus phylogenetic trees. BioRxiv, 2023.07.26.550493. 
 
 DOI: https://doi.org/10.1101/2023.07.26.550493
 
