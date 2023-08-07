@@ -8,7 +8,7 @@ Here you can find information on installation and basic usage as well as some mo
 
 `getphylo`'s *de novo* approach means that it is not limited in its taxonomic scope. The same method can be applied equally to bacteria, archaea or eukaryotic genomes. This makes it a powerful and flexible tool.
 
-For more information on `getphylo`'s design and theoretical implications, please read [paper].
+For more information on `getphylo`'s design and theoretical implications, please read the paper - see below.
 
 # Citation
 If you use `getphylo`, please cite:
